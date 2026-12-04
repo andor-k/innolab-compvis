@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Town Square · Verkehrsaufkommen</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+  <main>
+    <header class="topbar"><a href="./" class="brand"><span class="brand-icon">↗</span> CompVis<span class="brand-divider">/</span><span class="brand-sub">Traffic</span></a><span class="prototype">PROTOTYP</span></header>
+    <section class="intro"><div class="eyebrow">JACKSON, WYOMING · TOWN SQUARE</div><h1>Wann ist viel los?</h1><p>Das typische Pkw-Aufkommen am Town Square – nach Wochentag und Uhrzeit.</p></section>
+    <div class="layout">
+      <section class="card popular" aria-labelledby="popular-title">
+        <div class="card-heading"><div><h2 id="popular-title">Beliebte Zeiten</h2><p>Typisches Verkehrsaufkommen</p></div><span class="historic-badge"><span></span> Historisches Profil</span></div>
+        <div class="weekdays" role="group" aria-label="Wochentag">
+          <button type="button" data-weekday="0" aria-pressed="false">Mo</button>
+          <button type="button" data-weekday="1" aria-pressed="false">Di</button>
+          <button type="button" data-weekday="2" aria-pressed="false">Mi</button>
+          <button type="button" data-weekday="3" aria-pressed="false">Do</button>
+          <button type="button" data-weekday="4" aria-pressed="false">Fr</button>
+          <button type="button" data-weekday="5" aria-pressed="false">Sa</button>
+          <button type="button" data-weekday="6" aria-pressed="false">So</button>
+        </div>
+        <div class="chart-topline"><strong id="chart-day">–</strong><span>Pkw pro Stunde</span></div>
+        <div class="chart-container"><div class="axis" aria-hidden="true"><span id="axis-top">–</span><span id="axis-mid">–</span><span>0</span></div><div class="chart-inner"><div class="gridlines" aria-hidden="true"><i></i><i></i><i></i></div><div id="bars" class="bars" role="group" aria-label="Stunden auswählen"></div><div class="time-labels" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div></div></div>
+        <div class="chart-legend"><span><i></i> Typischer Stundenwert</span><span><i class="selected-dot"></i> Gewählte Stunde</span></div>
+        <div class="peak-note"><span class="note-icon">↗</span><p id="peak-note">Profil wird geladen …</p></div>
+        <p class="hint">Auf einen Balken klicken, um die Uhrzeit auszuwählen.</p>
+      </section>
+      <aside class="card prediction" aria-labelledby="prediction-title"><div class="eyebrow">DEIN ZEITFENSTER</div><h2 id="prediction-title">Verkehrsauslastung</h2>
+        <form id="controls"><label for="date">Datum</label><input id="date" name="date" type="date" required><div class="input-row"><div><label for="time">Startzeit</label><input id="time" name="time" type="time" value="12:00" required></div><div><label for="minutes">Zeitraum</label><select id="minutes" name="minutes"><option value="15">15 Minuten</option><option value="30">30 Minuten</option><option value="60" selected>1 Stunde</option><option value="120">2 Stunden</option></select></div></div></form>
+        <div id="error" role="alert" hidden></div>
+        <div id="result" aria-live="polite"><p class="selected-window" id="selected-window">–</p><div class="count"><span id="count">–</span><span>Pkw erwartet</span></div><div id="category" class="category">–</div><div class="load-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="explanation" id="explanation">Verglichen mit dem üblichen Tagesverkehr.</p></div>
+        <div class="estimate-note">Eine Schätzung, kein Live-Wert.<br>Wetter, Events und Feiertage sind nicht berücksichtigt.</div>
+      </aside>
+    </div>
+    <section class="method"><div><h3>Wie ist die Auslastung einzuordnen?</h3><p>Die Kategorien vergleichen die erwartete Pkw-Rate mit beobachteten Stundenwerten zwischen <strong>06 und 22 Uhr</strong>. Die Grenzen sind für alle Wochentage gleich. Andere Zeiträume werden auf eine Stunde umgerechnet.</p><div id="thresholds" class="thresholds"></div></div><details><summary>Daten & Grenzen</summary><p>Wochentag-×-Stunde-Mittelwert aus <span id="info-valid-days">–</span> nach einer Qualitätsheuristik ausgewählten Tagen (<span id="info-range">–</span>). Pkw sind Klasse 2 der bereinigten Detektionsdaten. Auffällige Tage werden ausgeschlossen; eine lückenlose Aufnahme ist damit nicht garantiert.</p><p>Für angefangene Stunden wird der Mittelwert zeitanteilig verwendet. Innerhalb einer Stunde unterstellen wir dabei ein gleichmäßiges Aufkommen. Über Mitternacht wird das Profil des folgenden Wochentags verwendet.</p><p>„Auslastung“ meint hier das <strong>relative Zählaufkommen</strong> an diesem Kamerastandort, nicht die tatsächliche Straßenkapazität, Geschwindigkeit oder Stauwahrscheinlichkeit. Die Kategorien liegen bei den 33-, 67- und 90-%-Quantilen der historischen Tagesstunden. Keine Prognoseintervalle; keine manuelle Validierung der Fahrzeugerkennung.</p></details></section>
+    <footer>CompVis · Pkw-Profil <span>Alle Zeiten: America/Denver · Keine Verbindung zu Google Maps</span></footer>
+  </main>
+  <script src="./static/app.js"></script>
+</body>
+</html>
