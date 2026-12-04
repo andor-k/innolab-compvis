@@ -201,4 +201,15 @@ document.querySelectorAll('[data-weekday]').forEach(button =>
   })
 );
 
+document.querySelectorAll('.tab-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const view = button.dataset.view;
+    document.querySelectorAll('.tab-btn').forEach(btn =>
+      btn.setAttribute('aria-pressed', btn === button)
+    );
+    $('view-app').hidden = view !== 'app';
+    $('view-about').hidden = view !== 'about';
+  });
+});
+
 load();
