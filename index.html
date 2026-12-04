@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Town Square · Verkehrsaufkommen</title>
+  <title>InnoLab CompVis</title>
   <link rel="stylesheet" href="./static/style.css">
 </head>
 <body>
   <main>
     <header class="topbar"><a href="./" class="brand"><span class="brand-icon">↗</span> CompVis<span class="brand-divider">/</span><span class="brand-sub">Traffic</span></a><span class="prototype">PROTOTYP</span></header>
-    <section class="intro"><div class="eyebrow">JACKSON, WYOMING · TOWN SQUARE</div><h1>Wann ist viel los?</h1><p>Das typische Pkw-Aufkommen am Town Square – nach Wochentag und Uhrzeit.</p></section>
+    <section class="intro"><h1>Verkehrsanalyse für Jackson Hole, Wyoming</h1><p>Das typische Pkw-Aufkommen am Town Square – nach Wochentag und Uhrzeit.</p></section>
     <div class="layout">
       <section class="card popular" aria-labelledby="popular-title">
-        <div class="card-heading"><div><h2 id="popular-title">Verkehrsaufkommen</h2></div><span class="historic-badge"><span></span> Historisches Profil</span></div>
+        <div class="card-heading"><div><h2 id="popular-title">Verkehrsaufkommen</h2></div></div>
         <div class="weekdays" role="group" aria-label="Wochentag">
           <button type="button" data-weekday="0" aria-pressed="false">Mo</button>
           <button type="button" data-weekday="1" aria-pressed="false">Di</button>
@@ -26,7 +26,6 @@
         <div class="chart-container"><div class="axis" aria-hidden="true"><span id="axis-top">–</span><span id="axis-mid">–</span><span>0</span></div><div class="chart-inner"><div class="gridlines" aria-hidden="true"><i></i><i></i><i></i></div><div id="bars" class="bars" role="group" aria-label="Stunden auswählen"></div><div class="time-labels" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div></div></div>
         <div class="chart-legend"><span><i></i> Typischer Stundenwert</span><span><i class="selected-dot"></i> Gewählte Stunde</span></div>
         <div class="peak-note"><span class="note-icon">↗</span><p id="peak-note">Profil wird geladen …</p></div>
-        <p class="hint">Auf einen Balken klicken, um die Uhrzeit auszuwählen.</p>
       </section>
       <aside class="card prediction" aria-labelledby="prediction-title"><h2 id="prediction-title">Verkehrsauslastung</h2>
         <form id="controls"><label for="date">Datum</label><input id="date" name="date" type="date" required><div class="input-row"><div><label for="time">Startzeit</label><input id="time" name="time" type="time" value="12:00" required></div><div><label for="minutes">Zeitraum</label><select id="minutes" name="minutes"><option value="15">15 Minuten</option><option value="30">30 Minuten</option><option value="60" selected>1 Stunde</option><option value="120">2 Stunden</option></select></div></div></form>
